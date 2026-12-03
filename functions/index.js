@@ -16,7 +16,7 @@ const STRIPE_WEBHOOK_SECRET = defineSecret("STRIPE_WEBHOOK_SECRET");
 const PAYPAL_CLIENT_ID = defineSecret("PAYPAL_CLIENT_ID");
 const PAYPAL_CLIENT_SECRET = defineSecret("PAYPAL_CLIENT_SECRET");
 
-const DEFAULT_PRICING = { perDay: 8, perWeek: null };
+const DEFAULT_PRICING = { perDay: 10, perWeek: null };
 
 // ── shared helpers ───────────────────────────────────────────────────────────────────────────
 async function getPricing() {

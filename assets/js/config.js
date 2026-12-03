@@ -12,7 +12,7 @@ window.SITE = {
   address: "1671 S State St, Provo, UT 84606",     // from dynamiccollisionprovo.com
   hours: "Mon–Fri, 8 AM–5 PM",                     // SHOP hours. Confirm drop-off hours for parking.
 
-  pricePerDay: 8,
+  pricePerDay: 10,
   pricePerWeek: null,
   airportLotPerDay: 12,
 

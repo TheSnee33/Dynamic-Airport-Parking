@@ -13,7 +13,7 @@ service cloud.firestore {
     }
 
     // Prices are public so the booking page can show an estimate. Edit them in the Firebase console:
-    //   settings/pricing  →  { perDay: 8, perWeek: null }
+    //   settings/pricing  →  { perDay: 10, perWeek: null }
     match /settings/{doc} {
       allow read: if true;
       allow write: if false;
