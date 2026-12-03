@@ -14,7 +14,7 @@ const links = [
 
 document.body.insertAdjacentHTML("afterbegin", `
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html"><span class="mark">P</span><span>Dynamic Airport Parking<small>by ${S.parent}</small></span></a>
+  <a class="brand" href="index.html"><img class="mark" src="assets/img/logo.svg" alt="" width="38" height="38"><span>Dynamic Airport Parking<small>by ${S.parent}</small></span></a>
   <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
   <nav class="nav" id="nav">
     ${links.map(([h, t, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ""}>${t}</a>`).join("")}
