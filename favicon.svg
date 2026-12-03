@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dynamic Airport Parking logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e23030"/><stop offset="1" stop-color="#a51616"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#g)"/>
+  <!-- P: stem + bowl with counter -->
+  <path fill="#fff" fill-rule="evenodd" transform="translate(0 -14)" d="M104 396V112h140a104 104 0 0 1 0 208h-60v76zM184 184v64h60a32 32 0 0 0 0-64z"/>
+  <!-- plane taking off from the bowl -->
+  <g transform="translate(380 150) rotate(45) scale(1.95)" stroke="#b91c1c" stroke-width="7" paint-order="stroke" stroke-linejoin="round" fill="#fff">
+    <path d="M0-44 8-12 42 8v10L8 8 6 32 18 41v6L0 43-18 47v-6L-6 32-8 8-42 18V8L-8-12z"/>
+  </g>
+</svg>
