@@ -4,6 +4,7 @@
       <stop offset="0" stop-color="#e23030"/><stop offset="1" stop-color="#a51616"/>
     </linearGradient>
   </defs>
+  <rect width="512" height="512" fill="#000"/>
   <rect width="512" height="512" rx="116" fill="url(#g)"/>
   <!-- P: stem + bowl with counter -->
   <path fill="#fff" fill-rule="evenodd" transform="translate(0 -14)" d="M104 396V112h140a104 104 0 0 1 0 208h-60v76zM184 184v64h60a32 32 0 0 0 0-64z"/>
