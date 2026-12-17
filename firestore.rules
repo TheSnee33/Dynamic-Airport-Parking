@@ -75,12 +75,20 @@ service cloud.firestore {
         allow read: if (signedIn() && get(/databases/$(database)/documents/reservations/$(id)).data.uid == request.auth.uid) || isStaff();
         allow create: if signedIn()
           && get(/databases/$(database)/documents/reservations/$(id)).data.uid == request.auth.uid
-          && request.resource.data.keys().hasOnly(['path', 'url', 'kind', 'name', 'size', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['path', 'url', 'data', 'kind', 'name', 'size', 'createdAt'])
           && request.resource.data.kind in ['photo', 'video']
-          && request.resource.data.path is string && request.resource.data.path.size() < 300
-          && request.resource.data.path.matches('vehicle-media/' + request.auth.uid + '/' + id + '/.*')
-          && request.resource.data.url is string && request.resource.data.url.size() < 1500
-          && request.resource.data.createdAt == request.time;
+          && request.resource.data.createdAt == request.time
+          && (
+            // photo saved inside the database (free plan): a small JPEG data URL
+            ('data' in request.resource.data && request.resource.data.kind == 'photo'
+              && request.resource.data.data is string && request.resource.data.data.size() < 700000)
+            ||
+            // file saved in Firebase Storage: path + download link
+            ('url' in request.resource.data && 'path' in request.resource.data
+              && request.resource.data.path is string && request.resource.data.path.size() < 300
+              && request.resource.data.path.matches('vehicle-media/' + request.auth.uid + '/' + id + '/.*')
+              && request.resource.data.url is string && request.resource.data.url.size() < 1500)
+          );
         allow update, delete: if false;
       }
     }

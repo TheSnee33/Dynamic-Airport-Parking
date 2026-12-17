@@ -81,8 +81,14 @@ async function init() {
         const s = await F.getDocs(F.query(F.collection(db, "reservations", el.dataset.id, "media"), F.orderBy("createdAt", "asc")));
         box.dataset.open = "1";
         box.innerHTML = s.empty ? `<span class="muted">No photos or video on file for this booking.</span>`
-          : s.docs.map((d) => { const m = d.data(); const u = esc(m.url);
-              return `<a href="${u}" target="_blank" rel="noopener" title="${esc(m.name || "")}">${m.kind === "video" ? `<video src="${u}" muted preload="metadata"></video><span class="tag">VIDEO</span>` : `<img src="${u}" alt="Vehicle photo" loading="lazy">`}</a>`; }).join("");
+          : s.docs.map((d) => { const m = d.data(); const u = esc(m.url || m.data || "");
+              return `<a href="#" data-big="${u}" data-kind="${m.kind}" title="${esc(m.name || "")}">${m.kind === "video" ? `<video src="${u}" muted preload="metadata"></video><span class="tag">VIDEO</span>` : `<img src="${u}" alt="Vehicle photo" loading="lazy">`}</a>`; }).join("");
+        box.querySelectorAll("[data-big]").forEach((a) => a.onclick = (ev) => {
+          ev.preventDefault();
+          const o = document.createElement("div"); o.className = "overlay"; o.style.cursor = "zoom-out";
+          o.innerHTML = a.dataset.kind === "video" ? `<video src="${a.dataset.big}" controls autoplay style="max-width:96vw;max-height:92vh"></video>` : `<img src="${a.dataset.big}" alt="" style="max-width:96vw;max-height:92vh;border-radius:10px">`;
+          o.onclick = () => o.remove(); document.body.appendChild(o);
+        });
       } catch (e) { console.error(e); box.innerHTML = `<span class="muted">Couldn't load media.</span>`; }
     });
     $("list").querySelectorAll("[data-save]").forEach((b) => b.onclick = async () => {
