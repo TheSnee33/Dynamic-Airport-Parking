@@ -2,6 +2,7 @@ import { enabled, fb, currentUser } from "./firebase.js";
 import { quote, usd, pricingFromSite } from "./quote.js";
 import { openPay } from "./pay.js";
 import { say, clear, notConfigured } from "./ui.js";
+import { mountPicker, uploadAll, meetsRequirement, requirementText } from "./media.js";
 
 const $ = (id) => document.getElementById(id);
 const msg = $("msg");
@@ -49,6 +50,7 @@ async function init() {
   const now = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
   $("dropoff").min = now; $("pickup").min = now;
 
+  const picker = mountPicker($("media-picker"));
   let created;
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault(); clear(msg);
@@ -64,6 +66,8 @@ async function init() {
       vehicle = { year: $("year").value.trim(), make: $("make").value.trim(), model: $("model").value.trim(), color: $("color").value.trim(), plate: $("plate").value.trim().toUpperCase() };
       if (!vehicle.year || !vehicle.make || !vehicle.model || !vehicle.plate) return say(msg, "err", "Add your vehicle's year, make, model and plate.");
     }
+
+    if (!meetsRequirement(picker.items())) { $("media-picker").scrollIntoView({ behavior: "smooth", block: "center" }); return say(msg, "err", "Vehicle photos needed. " + requirementText()); }
 
     const btn = $("go"); btn.disabled = true; btn.textContent = "Sending…";
     try {
@@ -88,6 +92,15 @@ async function init() {
         try { await F.addDoc(vcol, vehicle); } catch (_) {}
       }
       created = { id: ref.id, label: `${vehicle.year} ${vehicle.make} ${vehicle.model}` };
+      let mediaNote = "";
+      if (picker.items().length) {
+        btn.textContent = "Uploading photos…"; $("up-progress").style.display = "";
+        const res = await uploadAll(user, ref.id, picker.items(), (p) => { $("up-bar").style.width = Math.round(p * 100) + "%"; });
+        mediaNote = res.failed
+          ? `${res.done} file${res.done === 1 ? "" : "s"} uploaded, but ${res.failed} didn't go through. You can add them from your account before drop-off.`
+          : `${res.done} photo/video file${res.done === 1 ? "" : "s"} saved with your booking.`;
+      }
+      $("done-media").textContent = mediaNote;
       $("formwrap").style.display = "none"; $("done").style.display = "";
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {

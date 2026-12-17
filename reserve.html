@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#b91c1c">
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body data-page="reserve">
 <div class="page-hero"><div class="wrap"><h1>Book a stay</h1><p>Pick your dates, choose your vehicle, and pay when you're ready.</p></div></div>
@@ -33,6 +33,7 @@
       <div style="font-size:3rem">🚗</div>
       <h3>Booking request received</h3>
       <p class="muted">We'll confirm by text or email. You can pay now or later from your account.</p>
+      <p id="done-media" class="muted"></p>
       <div class="cta" style="justify-content:center">
         <button class="btn" id="pay-now" type="button">Pay Now</button>
         <a class="btn dark" href="account.html">Go To My Account</a>
@@ -63,6 +64,12 @@
             </div>
             <label class="check" style="margin-bottom:14px"><input type="checkbox" id="save-veh" checked> Save this vehicle to my account</label>
           </div>
+        </fieldset>
+
+        <fieldset><legend>Vehicle Photos &amp; Video</legend>
+          <p class="muted" style="margin-top:0">So we have a record of how your car looked when it came in, please add photos or a short video of your vehicle. It protects you and us.</p>
+          <div id="media-picker"></div>
+          <div class="progress" id="up-progress" style="display:none"><div class="bar" id="up-bar"></div></div>
         </fieldset>
 
         <fieldset><legend>Flights &amp; notes</legend>

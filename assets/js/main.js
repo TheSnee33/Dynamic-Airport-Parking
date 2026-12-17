@@ -74,11 +74,8 @@ const fills = {
     S.keysRequired === null ? tbd("key policy")
     : S.keysRequired ? "Yes. We ask you to leave your keys so we can move your car and complete any approved work."
     : "No. You keep your keys.",
-  security: () => {
-    const s = S.security;
-    return [["fenced", "Fenced"], ["lit", "Lit at night"], ["camera", "On camera"]]
-      .map(([k, t]) => (s[k] === true ? "✓ " + t : s[k] === false ? "✗ " + t : tbd(t))).join(" &nbsp; ");
-  }
+  security: () => "gated and secure, with security cameras watching your vehicle at all times",
+  "security-short": () => "Gated · Secure · Cameras On"
 };
 document.querySelectorAll("[data-fill]").forEach((el) => {
   const f = fills[el.dataset.fill];

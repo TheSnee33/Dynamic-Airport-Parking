@@ -64,13 +64,27 @@ async function init() {
           <div><span class="badge ${BADGE[r.status] ?? ""}">${esc((STATUSES.find((s) => s[0] === r.status) || [0, r.status])[1])}</span> <span class="badge ${paid ? "ok" : "warn"}">${paid ? "Paid" : "Unpaid"}</span></div></div>
         <div class="meta"><b>${esc(r.customerName)}</b> · <a href="tel:${esc(phone.replace(/[^\d+]/g, ""))}">${esc(phone)}</a> · ${esc(r.customerEmail)}<br>
           Drop-off ${esc(fmtDate(r.dropOff))} → Return ${esc(fmtDate(r.pickup))} · ${esc(r.days)} day${r.days === 1 ? "" : "s"}${r.quotedTotal != null ? " · " + usd(r.quotedTotal) : ""}<br>
-          ${r.flight ? "Flight: " + esc(r.flight) + " · " : ""}Keys: ${r.leavingKeys ? "<b>leaving keys</b>" : "keeping keys"}${r.notes ? `<br>Customer note: ${esc(r.notes)}` : ""}</div>
+          ${r.flight && typeof r.flight === "object" ? "Flight: " + esc([r.flight.airline, r.flight.outbound && "out " + r.flight.outbound, r.flight.returning && "back " + r.flight.returning].filter(Boolean).join(" · ") || "—") + " · " : ""}Keys: ${r.leavingKeys ? "<b>leaving keys</b>" : "keeping keys"}${r.notes ? `<br>Customer note: ${esc(r.notes)}` : ""}</div>
         <div class="staff-edit">
           <select data-status>${STATUSES.map(([k, t]) => `<option value="${k}"${k === r.status ? " selected" : ""}>${esc(t)}</option>`).join("")}</select>
           <input data-note placeholder="Staff note (keep it customer-safe)" value="${esc(r.staffNote || "")}" maxlength="500">
           <button type="button" class="btn small" data-save>Save</button>
-        </div></div>`;
+        </div>
+        <div class="actions"><button type="button" class="btn small dark" data-media>📸 Vehicle Photos / Video</button></div>
+        <div class="staff-media" data-media-box></div></div>`;
     }).join("");
+    $("list").querySelectorAll("[data-media]").forEach((b) => b.onclick = async () => {
+      const el = b.closest(".res"), box = el.querySelector("[data-media-box]");
+      if (box.dataset.open) { box.innerHTML = ""; delete box.dataset.open; return; }
+      box.innerHTML = `<span class="muted">Loading…</span>`;
+      try {
+        const s = await F.getDocs(F.query(F.collection(db, "reservations", el.dataset.id, "media"), F.orderBy("createdAt", "asc")));
+        box.dataset.open = "1";
+        box.innerHTML = s.empty ? `<span class="muted">No photos or video on file for this booking.</span>`
+          : s.docs.map((d) => { const m = d.data(); const u = esc(m.url);
+              return `<a href="${u}" target="_blank" rel="noopener" title="${esc(m.name || "")}">${m.kind === "video" ? `<video src="${u}" muted preload="metadata"></video><span class="tag">VIDEO</span>` : `<img src="${u}" alt="Vehicle photo" loading="lazy">`}</a>`; }).join("");
+      } catch (e) { console.error(e); box.innerHTML = `<span class="muted">Couldn't load media.</span>`; }
+    });
     $("list").querySelectorAll("[data-save]").forEach((b) => b.onclick = async () => {
       const el = b.closest(".res");
       b.disabled = true;

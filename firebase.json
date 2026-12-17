@@ -1,10 +1,28 @@
 {
   "hosting": {
     "public": ".",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "README.md", "firestore.rules", "firestore.indexes.json", "functions/**", "tools/**"],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "README.md",
+      "firestore.rules",
+      "firestore.indexes.json",
+      "functions/**",
+      "tools/**",
+      "storage.rules"
+    ],
     "cleanUrls": true,
     "headers": [
-      { "source": "**/*.@(css|js|svg)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
+      {
+        "source": "**/*.@(css|js|svg)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      }
     ]
   },
   "firestore": {
@@ -12,6 +30,16 @@
     "indexes": "firestore.indexes.json"
   },
   "functions": [
-    { "source": "functions", "codebase": "default", "ignore": ["node_modules", ".git"] }
-  ]
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git"
+      ]
+    }
+  ],
+  "storage": {
+    "rules": "storage.rules"
+  }
 }

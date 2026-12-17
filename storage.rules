@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Vehicle condition photos & videos. A signed-in customer can add files only under their own folder,
+    // photos up to 12 MB and videos up to 150 MB. Files can't be changed or deleted from the site.
+    // Staff view them through the download links saved on each booking (reservations/{id}/media).
+    match /vehicle-media/{uid}/{reservationId}/{file} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && ((request.resource.contentType.matches('image/.*') && request.resource.size < 12 * 1024 * 1024)
+         || (request.resource.contentType.matches('video/.*') && request.resource.size < 150 * 1024 * 1024));
+      allow update, delete: if false;
+    }
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}

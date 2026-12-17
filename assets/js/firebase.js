@@ -27,3 +27,14 @@ export async function currentUser() {
     const off = A.onAuthStateChanged(auth, (u) => { off(); resolve(u); });
   });
 }
+
+// Firebase Storage (vehicle photos and videos). Loaded only when someone actually uploads.
+let pendingStorage;
+export function storageApi() {
+  pendingStorage ||= (async () => {
+    const { app } = await fb();
+    const S = await import(BASE + "firebase-storage.js");
+    return { storage: S.getStorage(app), S };
+  })();
+  return pendingStorage;
+}

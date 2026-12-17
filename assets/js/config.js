@@ -17,7 +17,8 @@ window.SITE = {
   airportLotPerDay: 12,
 
   capacity: null,                                  // number of cars
-  security: { fenced: null, lit: null, camera: null },
+  security: { gated: true, cameras: true },     // gated lot, security cameras watching vehicles at all times
+  vehicleMedia: { required: true, minPhotos: 4, maxFiles: 12, maxVideoMB: 150 },   // photos/video of the car at booking
 
   shuttle: { vehicle: null, hours: null, earlyLateFlights: null },
 
